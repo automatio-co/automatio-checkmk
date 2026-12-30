@@ -12,5 +12,6 @@ docker cp manifest packer:$site/automatio.manifest
 docker exec packer chown -R cmk:cmk $site/local $site/automatio.manifest
 docker exec packer su - cmk -c "mkp package automatio.manifest"
 docker cp packer:$site/var/check_mk/packages_local/automatio-1.0.0.mkp .
+chmod 644 automatio-1.0.0.mkp
 docker stop packer >/dev/null
 tar tzf automatio-1.0.0.mkp
