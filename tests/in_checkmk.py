@@ -66,7 +66,7 @@ def until(what, look, seconds=300):
             return found
         time.sleep(3)
     print("calls:", seen)
-    print(site("tail -n 60 var/log/notify.log; cat var/log/automatio.log 2>/dev/null; echo 'GET services\nColumns: host_name description state' | lq"))
+    print(site("touch var/log/notify.log; tail -n 60 var/log/notify.log; cat var/log/automatio.log 2>/dev/null; echo 'GET services\nColumns: host_name description state' | lq"))
     raise SystemExit(f"FAILED: {what}")
 
 
@@ -108,7 +108,7 @@ def check(before):
 
 until("the service is there and fine", lambda: rows("GET services\nColumns: state has_been_checked\nFilter: description = Disk /var") == [[0, 1]])
 check("touch /tmp/full")
-until("a wrong key is told", lambda: "The API key is wrong" in site("tail -n 200 var/log/notify.log"))
+until("a wrong key is told", lambda: "The API key is wrong" in site("touch var/log/notify.log; tail -n 200 var/log/notify.log"))
 
 key["right"] = "old-key"
 check("rm /tmp/full")
