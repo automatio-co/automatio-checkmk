@@ -84,7 +84,7 @@ rest("POST", "/domain-types/host_config/collections/all", {"folder": "/", "host_
 command = "if [ -e /tmp/full ]; then echo '97% used, 1.2 GB free'; exit 2; fi; echo '41% used'"
 rest("POST", "/domain-types/rule/collections/all", {
     "ruleset": "custom_checks", "folder": "/", "properties": {}, "conditions": {},
-    "value_raw": repr({"service_description": "Disk /var", "command_line": f'bash -c "{command}"', "has_perfdata": False})})
+    "value_raw": repr({"service_description": "Disk /var", "command_line": f'bash -c "{command}"'})})
 form = {"api_key": ["explicit_password", "", "old-key", False], "wait_minutes": 5}
 made = rest("POST", "/domain-types/configuration_entity/collections/all", {
     "entity_type": "notification_parameter", "entity_type_specifier": "automatio",
