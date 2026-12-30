@@ -60,7 +60,11 @@ def rest(method, path, body=None):
 def until(what, look, seconds=300):
     end = time.time() + seconds
     while time.time() < end:
-        found = look()
+        try:
+            found = look()
+        except SystemExit as error:  # the core is restarting
+            print("   ", str(error).strip(), flush=True)
+            found = None
         if found:
             print("ok", what, flush=True)
             return found
