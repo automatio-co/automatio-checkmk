@@ -81,10 +81,11 @@ site("cat >> etc/environment", "\nAUTOMATIO_BASE_URL=http://host.docker.internal
 site("omd restart")
 
 rest("POST", "/domain-types/host_config/collections/all", {"folder": "/", "host_name": "web-1", "attributes": {"ipaddress": "127.0.0.1", "tag_agent": "no-agent"}})
-command = "if [ -e /tmp/full ]; then echo '97% used, 1.2 GB free'; exit 2; fi; echo '41% used'"
+site("cat > local/lib/nagios/plugins/check_test_disk && chmod 755 local/lib/nagios/plugins/check_test_disk",
+     "#!/bin/sh\nif [ -e /tmp/full ]; then echo '97% used, 1.2 GB free'; exit 2; fi\necho '41% used'\n")
 rest("POST", "/domain-types/rule/collections/all", {
     "ruleset": "custom_checks", "folder": "/", "properties": {}, "conditions": {},
-    "value_raw": repr({"service_description": "Disk /var", "command_line": f'bash -c "{command}"'})})
+    "value_raw": repr({"service_description": "Disk /var", "command_line": "check_test_disk"})})
 form = {"api_key": ["explicit_password", "", "old-key", False], "wait_minutes": 5}
 made = rest("POST", "/domain-types/configuration_entity/collections/all", {
     "entity_type": "notification_parameter", "entity_type_specifier": "automatio",
