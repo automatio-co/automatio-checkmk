@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Automatio. SPDX-License-Identifier: MIT OR GPL-2.0-only
 """The form for the notification method Automatio."""
 from cmk.rulesets.v1 import Help, Title
 from cmk.rulesets.v1.form_specs import DefaultValue, DictElement, Dictionary, Integer, MultilineText, Password, String, validators

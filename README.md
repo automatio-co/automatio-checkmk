@@ -8,11 +8,11 @@ Works with Checkmk 2.5 and newer.
 
 ## Set up
 
-1. Download `automatio-1.0.0.mkp` from the [releases](https://github.com/automatio-co/automatio-checkmk/releases) and install it:
+1. Download `automatio-1.0.1.mkp` from the [releases](https://github.com/automatio-co/automatio-checkmk/releases) and install it:
 
    ```
-   mkp add automatio-1.0.0.mkp
-   mkp enable automatio 1.0.0
+   mkp add automatio-1.0.1.mkp
+   mkp enable automatio 1.0.1
    ```
 
 2. Create an API key at [automatio.ai/integrations](https://automatio.ai/integrations?tab=api-keys) and tick **Agent runs**. A new Automatio account starts with 1,000 free credits, no card needed. Each task uses credits. Prices: [automatio.ai/pricing](https://automatio.ai/pricing).
@@ -44,4 +44,8 @@ An example of a task:
 
 `python3 -m unittest tests/test_script.py` checks the script. On GitHub the package is built with `mkp`, installed in a fresh Checkmk 2.5 site, and a service that turns critical starts a task and gets its answer.
 
-Help: support@automatio.ai or an [issue](https://github.com/automatio-co/automatio-checkmk/issues). MIT License. Checkmk is a trademark of Checkmk GmbH. This package is made by Automatio, not by Checkmk.
+Help: support@automatio.ai or an [issue](https://github.com/automatio-co/automatio-checkmk/issues). Checkmk is a trademark of Checkmk GmbH. This package is made by Automatio, not by Checkmk.
+
+## License
+
+You may use this package under the terms of the [MIT License](LICENSE-MIT) or of the [GNU General Public License, version 2](LICENSE-GPL-2.0), whichever you choose. Both texts are in the package too.
