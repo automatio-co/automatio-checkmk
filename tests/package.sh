@@ -8,7 +8,7 @@ until docker exec packer su - cmk -c "omd status" >/dev/null 2>&1; do sleep 3; d
 docker cp notifications/automatio packer:$site/local/share/check_mk/notifications/automatio
 docker exec packer mkdir -p $site/local/lib/python3/cmk_addons/plugins/automatio/rulesets
 docker cp automatio/rulesets/notification.py packer:$site/local/lib/python3/cmk_addons/plugins/automatio/rulesets/notification.py
-# One licence file with a plain name. Checkmk Exchange refused 1.0.1, where the texts lay in the doc part as LICENSE-GPL-2.0 and LICENSE-MIT.
+# One licence file with a plain name, beside the code.
 {
   echo "You may use this package under the terms of the MIT License or of the GNU General Public License, version 2, whichever you choose. Both texts follow."
   printf '\n----------------------------------------\n\n'; cat LICENSE-MIT
