@@ -5,14 +5,14 @@
                 'does research, runs code and brings back the finished result. The answer appears as a '
                 'comment of the host or service. Needs an Automatio account: https://automatio.ai\n'
                 '\n'
-                'License: MIT or GPL version 2, whichever you choose.\n',
- 'download_url': 'https://github.com/automatio-co/automatio-checkmk',
- 'files': {'cmk_addons_plugins': ['automatio/rulesets/notification.py'],
-           'doc': ['automatio/LICENSE-GPL-2.0', 'automatio/LICENSE-MIT'],
+                'License: MIT or GPL version 2, whichever you choose.\n'
+                'Source: https://github.com/automatio-co/automatio-checkmk\n',
+ 'download_url': 'https://automatio.ai/docs/developers',
+ 'files': {'cmk_addons_plugins': ['automatio/LICENSE', 'automatio/rulesets/notification.py'],
            'notifications': ['automatio']},
  'name': 'automatio',
  'title': 'Automatio notifications',
- 'version': '1.0.1',
+ 'version': '1.0.2',
  'version.min_required': '2.5.0',
  'version.packaged': '2.5.0',
  'version.usable_until': None}

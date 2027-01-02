@@ -79,8 +79,8 @@ subprocess.run(["docker", "run", "-d", "--name", "checkmk", "-p", "8080:5000", "
                 "-e", "CMK_PASSWORD=test-pass-1", sys.argv[1]], check=True, stdout=subprocess.DEVNULL)
 until("the site runs", lambda: subprocess.run(["docker", "exec", "checkmk", "su", "-", "cmk", "-c", "omd status"], capture_output=True, check=False).returncode == 0)
 
-subprocess.run(["docker", "cp", "automatio-1.0.1.mkp", "checkmk:/tmp/automatio-1.0.1.mkp"], check=True)
-print(site("mkp add /tmp/automatio-1.0.1.mkp && mkp enable automatio 1.0.1 && mkp list"))
+subprocess.run(["docker", "cp", "automatio-1.0.2.mkp", "checkmk:/tmp/automatio-1.0.2.mkp"], check=True)
+print(site("mkp add /tmp/automatio-1.0.2.mkp && mkp enable automatio 1.0.2 && mkp list"))
 site("cat >> etc/environment", "\nAUTOMATIO_BASE_URL=http://host.docker.internal:9900\nAUTOMATIO_LOOK_SECONDS=1\n")
 site("omd restart")
 

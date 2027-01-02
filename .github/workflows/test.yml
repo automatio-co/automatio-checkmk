@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: bash tests/package.sh "$IMAGE"
       - uses: actions/upload-artifact@v4
-        with: { name: package, path: automatio-1.0.1.mkp }
+        with: { name: package, path: automatio-1.0.2.mkp }
       - run: python3 tests/in_checkmk.py "$IMAGE"
       - run: npm install --no-save --no-audit --no-fund playwright@1.56.1 && node tests/pictures.mjs
       - if: always()

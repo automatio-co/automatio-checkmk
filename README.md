@@ -8,11 +8,11 @@ Works with Checkmk 2.5 and newer.
 
 ## Set up
 
-1. Download `automatio-1.0.1.mkp` from the [releases](https://github.com/automatio-co/automatio-checkmk/releases) and install it:
+1. Download `automatio-1.0.2.mkp` from the [releases](https://github.com/automatio-co/automatio-checkmk/releases) and install it:
 
    ```
-   mkp add automatio-1.0.1.mkp
-   mkp enable automatio 1.0.1
+   mkp add automatio-1.0.2.mkp
+   mkp enable automatio 1.0.2
    ```
 
 2. Create an API key at [automatio.ai/integrations](https://automatio.ai/integrations?tab=api-keys) and tick **Agent runs**. A new Automatio account starts with 1,000 free credits, no card needed. Each task uses credits. Prices: [automatio.ai/pricing](https://automatio.ai/pricing).
